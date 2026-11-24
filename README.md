@@ -53,12 +53,14 @@ What a moderator states is not verified. Anyone else sending those fields gets a
 
 ## Licenses
 
-An upload may only be stored under `CC0-1.0`, `CC-BY-4.0` or `CC-BY-3.0`, and anything else is
-refused with a 400. An upload that does not state one is stored under `DEFAULT_LICENSE`.
+An upload may only be stored under `CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0` or `CC-BY-SA-4.0`, and anything
+else is refused with a 400. An upload that does not state one is stored under `DEFAULT_LICENSE`.
 
-The list is closed and holds permissive licenses alone, because a picture is only worth holding in an
-OSM tag if whoever reads it there is free to show it. Share alike and non commercial licenses put
-conditions on whatever shows the picture, and a picture already in a tag cannot be taken back quietly.
+The list is closed, because a picture is only worth holding in an OSM tag if whoever reads it there
+may show it. Non commercial and no derivatives licenses are not on it, and a picture already in a tag
+cannot be taken back quietly. `CC-BY-SA-4.0` is there so that an existing archive can keep the license
+its pictures were contributed under. Whoever shows one has to credit it, and share an adaptation of
+it alike, so link to the page of the image.
 
 ## Configuration
 
@@ -71,7 +73,7 @@ Everything is set through environment variables, and every one of them is option
 | `PUBLIC_BASE_URL` | `http://localhost:3000` | The address the images are served from, used to build the url an OSM entity will hold. Set it to the public address in production, without a trailing slash |
 | `THUMBNAIL_WIDTHS` | `100,250,330,500,960,1920` | The widths, in pixels and separated by commas, that `?width=` may ask for. Any other width is refused, so that nobody can fill the disk with sizes no one uses |
 | `MAX_UPLOAD_BYTES` | `20971520` (20 MB) | The largest file an upload may be. A larger one is refused with a 413 |
-| `DEFAULT_LICENSE` | `CC0-1.0` | The license an upload is stored under when it does not state one. One of `CC0-1.0`, `CC-BY-4.0` or `CC-BY-3.0`, the [licenses](#licenses) an upload may state |
+| `DEFAULT_LICENSE` | `CC0-1.0` | The license an upload is stored under when it does not state one. One of `CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0` or `CC-BY-SA-4.0`, the [licenses](#licenses) an upload may state |
 | `FAVICON_URL` | `https://mapeak.com/content/favicons/favicon.ico` | The icon a browser tab shows for the pages and pictures of this instance. Empty for none |
 | `ADMIN_OSM_USER_IDS` | empty | OSM user ids, separated by commas, of the moderators. A moderator may delete any image and state who an uploaded image belongs to |
 | `TEST_MODE` | `false` | `true` accepts `TEST_TOKEN` and `TEST_ADMIN_TOKEN` as logins, for the http tests. **Never set it in production**, it lets anyone upload and delete |

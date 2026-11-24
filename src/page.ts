@@ -11,7 +11,8 @@ import { ImageFormat, ImageMetadata } from './storage.js';
 const LICENSE_URLS: Record<string, string> = {
     'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/',
-    'CC-BY-3.0': 'https://creativecommons.org/licenses/by/3.0/'
+    'CC-BY-3.0': 'https://creativecommons.org/licenses/by/3.0/',
+    'CC-BY-SA-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/'
 };
 
 /** Everything on the page comes from whoever uploaded the picture, so none of it can be trusted as markup */

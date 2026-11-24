@@ -170,7 +170,7 @@ app.post('/api/images', async (req: Request, res: Response, next: NextFunction) 
         if (location === 'invalid') {
             return res.status(400).json({ message: 'lat and lng must be sent together' });
         }
-        // The spec only lets a permissive license through, and the default is checked when the service starts
+        // The spec only lets an accepted license through, and the default is checked when the service starts
         const license = body.license || config.defaultLicense;
         const attribution = parseAttribution(body, req.user!);
         if (attribution === 'forbidden') {

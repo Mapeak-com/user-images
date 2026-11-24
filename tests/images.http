@@ -130,7 +130,27 @@ Content-Type: image/jpeg
 ?? status == 400
 
 ###
-# @name UploadRejectsALicenseThatIsNotPermissive
+# @name UploadRejectsALicenseThatIsNotAccepted
+POST {{host}}/api/images
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="license"
+
+CC-BY-NC-4.0
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="other.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/other.jpg
+--WebAppBoundary--
+
+?? status == 400
+?? js response.parsedBody.errors[0].path == /body/license
+
+###
+# @name UploadAcceptsAShareAlikeLicense
 POST {{host}}/api/images
 Authorization: Bearer {{token}}
 Content-Type: multipart/form-data; boundary=WebAppBoundary
@@ -146,8 +166,15 @@ Content-Type: image/jpeg
 < ./fixtures/other.jpg
 --WebAppBoundary--
 
-?? status == 400
-?? js response.parsedBody.errors[0].path == /body/license
+?? status == 201
+?? js response.parsedBody.license == CC-BY-SA-4.0
+
+###
+# @name CleanUpTheShareAlikeOne
+DELETE {{host}}/api/images/{{UploadAcceptsAShareAlikeLicense.id}}
+Authorization: Bearer {{token}}
+
+?? status == 204
 
 ###
 # @name UploadRejectsALatitudeOutOfRange

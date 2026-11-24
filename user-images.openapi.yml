@@ -94,10 +94,10 @@ paths:
                   description: The longitude the image belongs to, sent together with lat
                 license:
                   type: string
-                  enum: [CC0-1.0, CC-BY-4.0, CC-BY-3.0]
+                  enum: [CC0-1.0, CC-BY-4.0, CC-BY-3.0, CC-BY-SA-4.0]
                   description: |
-                    The SPDX id of the license, defaults to the one of the instance. Only permissive
-                    licenses are accepted, so that whatever shows a picture is free to.
+                    The SPDX id of the license, defaults to the one of the instance. Only licenses that let
+                    anyone show a picture are accepted, share alike among them.
                 osmUser:
                   type: string
                   description: |
