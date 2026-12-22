@@ -71,7 +71,7 @@ Everything is set through environment variables, and every one of them is option
 | `PORT` | `3000` | The port the service listens on |
 | `STORAGE_DIR` | `./data`, `/data/images` in the Docker image | Where images, metadata and thumbnails are kept. This directory is the whole state of the service |
 | `PUBLIC_BASE_URL` | `http://localhost:3000` | The address the images are served from, used to build the url an OSM entity will hold. Set it to the public address in production, without a trailing slash |
-| `THUMBNAIL_WIDTHS` | `100,250,330,500,960,1920` | The widths, in pixels and separated by commas, that `?width=` may ask for. Any other width is refused, so that nobody can fill the disk with sizes no one uses |
+| `THUMBNAIL_WIDTHS` | `20,40,60,120,250,330,500,960,1280,1920,3840` | The widths, in pixels and separated by commas, that `?width=` may ask for. Any other width is refused, so that nobody can fill the disk with sizes no one uses |
 | `MAX_UPLOAD_BYTES` | `20971520` (20 MB) | The largest file an upload may be. A larger one is refused with a 413 |
 | `DEFAULT_LICENSE` | `CC0-1.0` | The license an upload is stored under when it does not state one. One of `CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0` or `CC-BY-SA-4.0`, the [licenses](#licenses) an upload may state |
 | `FAVICON_URL` | `https://mapeak.com/content/favicons/favicon.ico` | The icon a browser tab shows for the pages and pictures of this instance. Empty for none |

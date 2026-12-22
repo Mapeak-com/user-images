@@ -11,8 +11,9 @@ export const config = {
     /**
      * The thumbnail widths this service is willing to generate.
      * An arbitrary width would let anyone fill the disk with derivatives, so the widths are an allow list.
+     * They are Wikimedia's standard thumbnail sizes, so a client can ask both services for the same width.
      */
-    thumbnailWidths: (process.env.THUMBNAIL_WIDTHS ?? '100,250,330,500,960,1920')
+    thumbnailWidths: (process.env.THUMBNAIL_WIDTHS ?? '20,40,60,120,250,330,500,960,1280,1920,3840')
         .split(',')
         .map(width => Number(width.trim()))
         .filter(width => Number.isInteger(width) && width > 0),
